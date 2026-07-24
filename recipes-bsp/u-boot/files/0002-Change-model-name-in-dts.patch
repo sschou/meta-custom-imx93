@@ -1,0 +1,24 @@
+From 45b57cc4f1a84fc5918b757fe37a3f7f7ba79f0c Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 16 Jul 2026 14:21:58 +0800
+Subject: [PATCH] Change model name in dts
+
+---
+ arch/arm/dts/imx93-custom-1gb.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm/dts/imx93-custom-1gb.dts b/arch/arm/dts/imx93-custom-1gb.dts
+index 0e12dcd0d4d..cad0a7e36c9 100644
+--- a/arch/arm/dts/imx93-custom-1gb.dts
++++ b/arch/arm/dts/imx93-custom-1gb.dts
+@@ -9,8 +9,8 @@
+ #include "imx93.dtsi"
+ 
+ / {
+-	model = "NXP i.MX93 11X11 EVK board";
+-	compatible = "fsl,imx93-11x11-evk", "fsl,imx93";
++	model = "ATK-DLIMX93 Development board";
++	compatible = "fsl,imx93-11x11-atk", "fsl,imx93";
+ 
+ 	chosen {
+ 		stdout-path = &lpuart1;

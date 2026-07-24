@@ -1,0 +1,39 @@
+From a068fd32c4b5bc6b7e5ff4731c8df73bc5ef6815 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Fri, 24 Jul 2026 09:57:48 +0800
+Subject: [PATCH] Enable LPSPI for accessing SPI flash
+
+---
+ configs/imx93_11x11_evk_defconfig | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index 09651218007..13e4676cdfc 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -72,8 +72,8 @@ CONFIG_CMD_POWEROFF=y
+ CONFIG_CMD_USB=y
+ CONFIG_CMD_USB_MASS_STORAGE=y
+ CONFIG_CMD_SNTP=y
+-CONFIG_CMD_BMP=y
+ CONFIG_CMD_CACHE=y
++CONFIG_CMD_CLS=y
+ CONFIG_CMD_EFIDEBUG=y
+ CONFIG_CMD_RTC=y
+ CONFIG_CMD_TIME=y
+@@ -125,6 +125,7 @@ CONFIG_PHY_ANEG_TIMEOUT=20000
+ CONFIG_MTD=y
+ CONFIG_DM_SPI_FLASH=y
+ CONFIG_SPI_FLASH_STMICRO=y
++CONFIG_SPI_FLASH_WINBOND=y
+ CONFIG_PHY_REALTEK=y
+ CONFIG_DM_ETH_PHY=y
+ CONFIG_PHY_GIGE=y
+@@ -154,6 +155,7 @@ CONFIG_FSL_LPUART=y
+ CONFIG_SPI=y
+ CONFIG_DM_SPI=y
+ CONFIG_NXP_FSPI=y
++CONFIG_FSL_LPSPI=y
+ CONFIG_SYSRESET=y
+ CONFIG_SYSRESET_CMD_POWEROFF=y
+ CONFIG_SYSRESET_PSCI=y
