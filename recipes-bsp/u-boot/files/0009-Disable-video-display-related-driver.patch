@@ -1,0 +1,34 @@
+From 8d1be3bedb560c14ef3a53122f359598dca4c4d1 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Fri, 24 Jul 2026 09:58:17 +0800
+Subject: [PATCH] Disable video/display related driver
+
+At current stage, the main focus is to get the board running and boot
+into linux.  video display at bootloader stage is not needed.
+---
+ configs/imx93_11x11_evk_defconfig | 12 ------------
+ 1 file changed, 12 deletions(-)
+
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index 13e4676cdfc..3bac4b1037f 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -174,18 +174,6 @@ CONFIG_USB_GADGET_VENDOR_NUM=0x1fc9
+ CONFIG_USB_GADGET_PRODUCT_NUM=0x0152
+ CONFIG_CI_UDC=y
+ CONFIG_USB_PORT_AUTO=y
+-CONFIG_VIDEO=y
+-CONFIG_VIDEO_LOGO=y
+-CONFIG_SYS_WHITE_ON_BLACK=y
+-CONFIG_VIDEO_LCD_RAYDIUM_RM67191=y
+-CONFIG_VIDEO_IMX_DW_DSI=y
+-CONFIG_VIDEO_IMX_LCDIFV3=y
+-CONFIG_SPLASH_SCREEN=y
+-CONFIG_SPLASH_SCREEN_ALIGN=y
+-CONFIG_BMP_16BPP=y
+-CONFIG_BMP_24BPP=y
+-CONFIG_BMP_32BPP=y
+-CONFIG_VIDEO_ADV7535=y
+ CONFIG_ULP_WATCHDOG=y
+ CONFIG_SPL_RSA=y
+ CONFIG_SHA384=y

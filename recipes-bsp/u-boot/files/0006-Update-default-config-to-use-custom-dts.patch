@@ -1,0 +1,34 @@
+From 923d8078c2c5d56376a745f7537567ea62f9d2c2 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Fri, 24 Jul 2026 09:55:41 +0800
+Subject: [PATCH] Update default config to use custom dts
+
+Disable u-boot from using upstream linux device tree and use custom
+local dts and dtsi instead as the ATK board has some different parts
+than evk.
+---
+ configs/imx93_11x11_evk_defconfig | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index ad2ac9d744a..8dddd1793ef 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -10,8 +10,7 @@ CONFIG_SF_DEFAULT_SPEED=40000000
+ CONFIG_ENV_SIZE=0x4000
+ CONFIG_ENV_OFFSET=0x700000
+ CONFIG_DM_GPIO=y
+-CONFIG_DEFAULT_DEVICE_TREE="freescale/imx93-11x11-evk"
+-CONFIG_USB_TCPC=y
++CONFIG_DEFAULT_DEVICE_TREE="imx93-custom-1gb"
+ CONFIG_TARGET_IMX93_11X11_EVK=y
+ CONFIG_OF_LIBFDT_OVERLAY=y
+ CONFIG_SYS_MONITOR_LEN=524288
+@@ -83,6 +82,7 @@ CONFIG_CMD_HASH=y
+ CONFIG_CMD_EXT4_WRITE=y
+ CONFIG_OF_CONTROL=y
+ CONFIG_SPL_OF_CONTROL=y
++# CONFIG_OF_UPSTREAM is not set
+ CONFIG_ENV_OVERWRITE=y
+ CONFIG_ENV_IS_NOWHERE=y
+ CONFIG_ENV_IS_IN_MMC=y
