@@ -24,22 +24,20 @@ create_static_devs() {
 ROOTFS_POSTPROCESS_COMMAND += "create_static_devs; "
 
 # for hardware utilities
-# IMAGE_INSTALL += " \
-#     i2c-tools \
-#     spidev-test \
-#     libgpiod-tools \
-#     can-utils \
-#     dtc \
-#     dtc-misc \
-#     usbutils \
-#     ethtool \
-#     iproute2 \
-#     e2fsprogs \
-#     mtd-utils \
-#     mmc-utils \
-#     dosfstools \
-#     elfutils \
-# "
+IMAGE_INSTALL += " \
+    i2c-tools \
+    spidev-test \
+    libgpiod-tools \
+    can-utils \
+    dtc \
+    dtc-misc \
+    ethtool \
+    iproute2 \
+    e2fsprogs \
+    mtd-utils \
+    mmc-utils \
+    dosfstools \
+"
 
 IMAGE_INSTALL:remove = " packagegroup-fsl-optee-imx"
 
