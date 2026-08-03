@@ -1,0 +1,45 @@
+From 947c43847f44972b524eb610e99f6e98feebd1cc Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Mon, 3 Aug 2026 20:00:04 +0800
+Subject: [PATCH] Fix ethernet does not work in u-boot
+
+Turn on YT8531C driver (motorcomm) as ethernet phy and set ethernet as a boot device.
+
+Both ethernet port has been tested with dhcp command in u-boot to obtain
+dynamic address from dhcp server.
+---
+ configs/imx93_11x11_evk_defconfig | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index 3bac4b1037f..05e774a8369 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -92,6 +92,7 @@ CONFIG_SYS_RELOC_GD_ENV_ADDR=y
+ CONFIG_SYS_MMC_ENV_DEV=1
+ CONFIG_USE_ETHPRIME=y
+ CONFIG_ETHPRIME="eth1"
++CONFIG_BOOTDEV_ETH=y
+ CONFIG_NET_RANDOM_ETHADDR=y
+ CONFIG_SPL_DM=y
+ CONFIG_SYSCON=y
+@@ -126,12 +127,13 @@ CONFIG_MTD=y
+ CONFIG_DM_SPI_FLASH=y
+ CONFIG_SPI_FLASH_STMICRO=y
+ CONFIG_SPI_FLASH_WINBOND=y
+-CONFIG_PHY_REALTEK=y
++CONFIG_PHY_MOTORCOMM=y
+ CONFIG_DM_ETH_PHY=y
+ CONFIG_PHY_GIGE=y
+ CONFIG_DWC_ETH_QOS=y
+ CONFIG_DWC_ETH_QOS_IMX=y
+ CONFIG_FEC_MXC=y
++CONFIG_RGMII=y
+ CONFIG_MII=y
+ CONFIG_MIPI_DPHY_HELPERS=y
+ CONFIG_PHY_IMX93_MIPI_DPHY=y
+@@ -191,4 +193,3 @@ CONFIG_EFI_CAPSULE_FIRMWARE_RAW=y
+ CONFIG_EFI_CAPSULE_AUTHENTICATE=y
+ CONFIG_EFI_CAPSULE_CRT_FILE="CRT.crt"
+ 
+-CONFIG_BOOTDEV_ETH=n
