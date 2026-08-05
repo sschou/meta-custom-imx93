@@ -9,7 +9,11 @@ VIRTUAL-RUNTIME_dev_manager = "busybox-mdev"
 
 # we use as few packages as possible for base
 IMAGE_INSTALL = "${VIRTUAL-RUNTIME_base-utils} ${VIRTUAL-RUNTIME_dev_manager} \ 
-				 bash base-files base-passwd ${ROOTFS_BOOTSTRAP_INSTALL} ${VIRTUAL-RUNTIME_init_manager}"
+				 bash base-files base-passwd ${ROOTFS_BOOTSTRAP_INSTALL} ${VIRTUAL-RUNTIME_init_manager} \
+                 kernel-modules "
+
+# for wifi 
+IMAGE_INSTALL += "kernel-module-rtl8723ds wireless-regdb-static iwd"
 
 # exclude the kernel image from rootfs otherwise it is a duplicate image takes up size 
 # as the kernel itself is bundled with initramfs already.
@@ -26,7 +30,7 @@ ROOTFS_POSTPROCESS_COMMAND += "create_static_devs; "
 # for hardware utilities
 IMAGE_INSTALL += " \
     i2c-tools \
-    spidev-test \
+    spitools \
     libgpiod-tools \
     can-utils \
     dtc \
@@ -37,6 +41,7 @@ IMAGE_INSTALL += " \
     mtd-utils \
     mmc-utils \
     dosfstools \
+    tree \
 "
 
 IMAGE_INSTALL:remove = " packagegroup-fsl-optee-imx"
