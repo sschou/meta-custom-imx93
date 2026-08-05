@@ -578,6 +578,7 @@
 	};
 };
 
+/* The CAN setup is CA55 core uses CAN1 and let CM33 core uses CAN2 */
 &flexcan1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_flexcan1>;
@@ -588,7 +589,7 @@
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&pinctrl_flexcan2>;
 	pinctrl-1 = <&pinctrl_flexcan2_sleep>;
-	status = "okay";
+	status = "disabled"; /* disabled, so cm33 core can use it */
 };
 
 /* ATK: Removed, as not used in custom board
