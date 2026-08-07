@@ -1,0 +1,30 @@
+From 35bb5ea1d8359728dccf9c82edb238a0be6097c7 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 6 Aug 2026 14:43:53 +0800
+Subject: [PATCH] Disable swap filesystem
+
+Swap is not used as there is no storage space allocate for it.
+---
+ inittab | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/inittab b/inittab
+index e8ec2ab..357bce0 100644
+--- a/inittab
++++ b/inittab
+@@ -8,7 +8,6 @@
+ ::sysinit:/bin/mkdir -p /dev/pts
+ ::sysinit:/bin/mount -t devpts devpts /dev/pts
+ ::sysinit:/bin/mount -a
+-::sysinit:/sbin/swapon -a
+ null::sysinit:/bin/ln -sf /proc/self/fd /dev/fd
+ null::sysinit:/bin/ln -sf /proc/self/fd/0 /dev/stdin
+ null::sysinit:/bin/ln -sf /proc/self/fd/1 /dev/stdout
+@@ -20,7 +19,6 @@ null::sysinit:/bin/busybox hostname -F /etc/hostname
+ # Stuff to do before rebooting
+ #::ctrlaltdel:/sbin/reboot
+ ::shutdown:/etc/init.d/rcK
+-::shutdown:/sbin/swapoff -a
+ ::shutdown:/bin/umount -a -r
+ 
+ # Stuff to do when restarting the init process
