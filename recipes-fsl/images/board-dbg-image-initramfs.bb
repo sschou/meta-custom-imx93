@@ -5,8 +5,6 @@ LICENSE = "MIT"
 # REQUIRED_DISTRO_FEATURES = "systemd"
 # CONFLICT_DISTRO_FEATURES = "sysvinit"
 
-VIRTUAL-RUNTIME_dev_manager = "busybox-mdev"
-
 # we use as few packages as possible for base
 IMAGE_INSTALL = "${VIRTUAL-RUNTIME_base-utils} ${VIRTUAL-RUNTIME_dev_manager} \ 
 				 bash base-files base-passwd ${ROOTFS_BOOTSTRAP_INSTALL} ${VIRTUAL-RUNTIME_init_manager} \
