@@ -698,7 +698,7 @@
 		vdddo-supply = <&camera_dovdd_1v8>;
 		vdda-supply = <&camera_avdd_2v8>;
 		vddd-supply = <&camera_dvdd_1v5>;
-		status = "okay";
+		status = "disabled"; /* disable camera for now */
 
 		port {
 			ov5645_mipi_ep: endpoint {
@@ -1670,7 +1670,7 @@
 };
 
 &isi {
-	status = "okay";
+	status = "disabled"; /* disable video path for now */
 
 	port {
 		isi_in: endpoint {
@@ -1680,7 +1680,7 @@
 };
 
 &mipi_csi {
-	status = "okay";
+	status = "disabled"; /* disable video path for now */
 
 	ports {
 		#address-cells = <1>;
