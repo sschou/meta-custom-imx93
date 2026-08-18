@@ -39,6 +39,7 @@ IMAGE_INSTALL += " \
     mtd-utils \
     mmc-utils \
     dosfstools \
+    alsa-utils \
     tree \
 "
 
