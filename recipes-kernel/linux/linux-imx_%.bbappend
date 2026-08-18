@@ -2,6 +2,8 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 # for custom 1GB DTS
 SRC_URI += "file://imx93-custom-1g.dts \
+            file://0001-Add-Custom-board-dts.patch \
+            file://0002-Fix-audio-related-device-tree.patch  \
             "
 
 # Apply config fragment on top of defconfig
