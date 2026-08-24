@@ -58,3 +58,7 @@ inherit core-image
 IMAGE_ROOTFS_SIZE = "8192"
 IMAGE_ROOTFS_EXTRA_SPACE = "0"
 
+# include bootloader (u-boot, imx-boot) as dependency.
+# It won't be combined with rootfs/image, but it will get built and copied to
+# deploy folder
+EXTRA_IMAGEDEPENDS += "virtual/bootloader imx-boot"
