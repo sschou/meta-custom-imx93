@@ -13,6 +13,9 @@ IMAGE_INSTALL = "${VIRTUAL-RUNTIME_base-utils} ${VIRTUAL-RUNTIME_dev_manager} \
 # for wifi 
 IMAGE_INSTALL += "kernel-module-rtl8723ds wireless-regdb-static iwd"
 
+# for bluetooth firmware
+IMAGE_INSTALL += " linux-firmware-rtl8723 "
+
 # exclude the kernel image from rootfs otherwise it is a duplicate image takes up size 
 # as the kernel itself is bundled with initramfs already.
 PACKAGE_EXCLUDE = "kernel-image-*"

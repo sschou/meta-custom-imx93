@@ -1009,7 +1009,7 @@ index 000000000000..dd7bc77076fc
 +	cs-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
 +	status = "okay";
 +	/delete-property/dmas;
-+    /delete-property/dma-names;
++	/delete-property/dma-names;
 +	
 +	spiflash: w25q128@0 {
 +		compatible = "winbond,w25q128", "jedec,spi-nor";
@@ -1024,7 +1024,7 @@ index 000000000000..dd7bc77076fc
 +	pinctrl-0 = <&pinctrl_uart1>;
 +	status = "okay";
 +	/delete-property/dmas;
-+    /delete-property/dma-names;
++	/delete-property/dma-names;
 +};
 +
 +&lpuart4 {
@@ -1032,22 +1032,26 @@ index 000000000000..dd7bc77076fc
 +	pinctrl-0 = <&pinctrl_uart4>;
 +	status = "okay";
 +	/delete-property/dmas;
-+    /delete-property/dma-names;
++	/delete-property/dma-names;
 +};
 +
 +
 +&lpuart5 {
 +	pinctrl-names = "default";
 +	pinctrl-0 = <&pinctrl_uart5>;
++	uart-has-rtscts;
 +	status = "okay";
 +	/delete-property/dmas;
-+    /delete-property/dma-names;
++	/delete-property/dma-names;
 +
-+    /* ATK: Removed, as not used in custom board
 +	bluetooth {
-+		compatible = "nxp,88w8987-bt";
++		compatible = "realtek,rtl8723ds-bt";
++		enable-gpios = <&gpio2 1 GPIO_ACTIVE_HIGH>;
++		/* Not used */
++		/* device-wake-gpios = <&gpio4 28 GPIO_ACTIVE_HIGH>;  HOST_WAKE_BT */
++		/* host-wake-gpios = <&gpio3 27 GPIO_ACTIVE_HIGH>;    BT_WAKE_HOST */
++		max-speed = <1500000>;
 +	};
-+	*/
 +};
 +
 +&media_blk_ctrl {
