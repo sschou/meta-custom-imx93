@@ -44,6 +44,7 @@ IMAGE_INSTALL += " \
     dosfstools \
     alsa-utils \
     tree \
+    bluez5 \
 "
 
 IMAGE_INSTALL:remove = " packagegroup-fsl-optee-imx"
