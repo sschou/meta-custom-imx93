@@ -48,6 +48,7 @@ IMAGE_INSTALL += " \
 "
 
 IMAGE_INSTALL:remove = " packagegroup-fsl-optee-imx"
+PACKAGE_EXCLUDE += " shared-mime-info"
 
 IMAGE_FEATURES = "allow-empty-password empty-root-password allow-root-login"
 
