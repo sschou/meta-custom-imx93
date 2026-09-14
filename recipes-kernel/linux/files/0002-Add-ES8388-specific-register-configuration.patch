@@ -1,0 +1,105 @@
+From 51874f9908da04482088714832e00ec955840ce2 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Mon, 14 Sep 2026 11:25:31 +0800
+Subject: [PATCH] Add ES8388 specific register configuration
+
+Even though ES8388 is set to be compatible with ES8328 driver, but one
+of the register are different.
+
+Register 0x2B (43) is chip-specific: on ES8328 it is DACCONTROL21
+(mono-mixer control). On ES8388, the same address holds slrck/lrck_sel,
+which ties the single physical LRCK pin to a shared ADC/DAC clock domain.
+(ES8388 user guide 5.2)
+
+ES8328 has no equivalent requirement as it has dedicate pins for DACLRC
+and ADCLRC.
+---
+ sound/soc/codecs/es8328-i2c.c |  4 ++--
+ sound/soc/codecs/es8328.c     | 10 ++++++++++
+ sound/soc/codecs/es8328.h     | 18 ++++++++++++++++++
+ 3 files changed, 30 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/es8328-i2c.c b/sound/soc/codecs/es8328-i2c.c
+index 56bfbe9261ce..5418b1131428 100644
+--- a/sound/soc/codecs/es8328-i2c.c
++++ b/sound/soc/codecs/es8328-i2c.c
+@@ -23,8 +23,8 @@ static const struct i2c_device_id es8328_id[] = {
+ MODULE_DEVICE_TABLE(i2c, es8328_id);
+ 
+ static const struct of_device_id es8328_of_match[] = {
+-	{ .compatible = "everest,es8328", },
+-	{ .compatible = "everest,es8388", },
++	{ .compatible = "everest,es8328", .data = (void *)ES8328_TYPE_ES8328 },
++	{ .compatible = "everest,es8388", .data = (void *)ES8328_TYPE_ES8388 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, es8328_of_match);
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index 76159c45e6b5..87ed832f033f 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -84,6 +84,7 @@ struct es8328_priv {
+ 	const struct snd_pcm_hw_constraint_list *sysclk_constraints;
+ 	const int *mclk_ratios;
+ 	bool provider;
++	enum es8328_type type;
+ 	struct regulator_bulk_data supplies[ES8328_SUPPLY_NUM];
+ };
+ 
+@@ -797,6 +798,14 @@ static int es8328_component_probe(struct snd_soc_component *component)
+ 		goto clk_fail;
+ 	}
+ 
++	/* Setup ES8388 specific registers for LRC (left/right clock) */
++	if (es8328->type == ES8328_TYPE_ES8388) {
++		snd_soc_component_update_bits(component, ES8388_DACCONTROL21,
++			ES8388_DACCONTROL21_SLRCK, ES8388_DACCONTROL21_SLRCK);
++		snd_soc_component_update_bits(component, ES8388_DACCONTROL21,
++			ES8388_DACCONTROL21_LRCK_SEL, ES8388_DACCONTROL21_LRCK_SEL_USE_DAC);
++	}
++
+ 	return 0;
+ 
+ clk_fail:
+@@ -859,6 +868,7 @@ int es8328_probe(struct device *dev, struct regmap *regmap)
+ 		return -ENOMEM;
+ 
+ 	es8328->regmap = regmap;
++	es8328->type = (enum es8328_type)device_get_match_data(dev);
+ 
+ 	for (i = 0; i < ARRAY_SIZE(es8328->supplies); i++)
+ 		es8328->supplies[i].supply = supply_names[i];
+diff --git a/sound/soc/codecs/es8328.h b/sound/soc/codecs/es8328.h
+index 9109f6b5b045..743b4d243385 100644
+--- a/sound/soc/codecs/es8328.h
++++ b/sound/soc/codecs/es8328.h
+@@ -10,6 +10,11 @@
+ 
+ struct device;
+ 
++enum es8328_type {
++    ES8328_TYPE_ES8328 = 0,
++    ES8328_TYPE_ES8388,
++};
++
+ extern const struct regmap_config es8328_regmap_config;
+ int es8328_probe(struct device *dev, struct regmap *regmap);
+ 
+@@ -287,4 +292,17 @@ int es8328_probe(struct device *dev, struct regmap *regmap);
+ #define ES8328_256FS		256
+ #define ES8328_128FS		128
+ 
++/*
++ * Register 0x2B (43) is chip-specific: on ES8328 it is DACCONTROL21
++ * (mono-mixer control). On ES8388, the same address holds slrck/
++ * lrck_sel, which ties the single physical LRCK pin to a shared
++ * ADC/DAC clock domain. (ES8388 user guide 5.2)
++ * ES8328 has no equivalent requirement as it has dedicate pins for DACLRC and
++ * ADCLRC.
++ */
++#define ES8388_DACCONTROL21     0x2b
++#define ES8388_DACCONTROL21_SLRCK               (1 << 7)
++#define ES8388_DACCONTROL21_LRCK_SEL            (1 << 6)
++#define ES8388_DACCONTROL21_LRCK_SEL_USE_DAC    0
++
+ #endif

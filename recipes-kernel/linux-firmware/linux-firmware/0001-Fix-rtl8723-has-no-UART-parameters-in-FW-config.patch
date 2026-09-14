@@ -1,0 +1,40 @@
+From e1bf28b24b7aaecfbcd70f28b46f8f26537f3da6 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Wed, 26 Aug 2026 09:01:16 +0800
+Subject: [PATCH] Fix rtl8723 has no UART parameters in FW config
+
+Replace rtl8723_config.bin from
+https://github.com/wsyco/RTL8723DS_BT_Linux/blob/master/8723D/rtl8723d_config
+
+In current state, rtl8723_config is a symlink to rtl8821c_config.bin
+which does not have the necessary UART communication parameters.
+---
+ WHENCE                     |   2 +-
+ rtl_bt/rtl8723d_config.bin | Bin 0 -> 47 bytes
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ create mode 100644 rtl_bt/rtl8723d_config.bin
+
+diff --git a/WHENCE b/WHENCE
+index d0dc7cb..f0c5452 100644
+--- a/WHENCE
++++ b/WHENCE
+@@ -4250,7 +4250,7 @@ Link: rtl_bt/rtl8821a_config.bin -> rtl8821c_config.bin
+ File: rtl_bt/rtl8822b_fw.bin
+ File: rtl_bt/rtl8822b_config.bin
+ File: rtl_bt/rtl8723d_fw.bin
+-Link: rtl_bt/rtl8723d_config.bin -> rtl8821c_config.bin
++File: rtl_bt/rtl8723d_config.bin
+ File: rtl_bt/rtl8821c_fw.bin
+ File: rtl_bt/rtl8821c_config.bin
+ File: rtl_bt/rtl8821cs_fw.bin
+diff --git a/rtl_bt/rtl8723d_config.bin b/rtl_bt/rtl8723d_config.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..a08fa3a9f8f6cbab10ad4584a36703336168df07
+GIT binary patch
+literal 47
+zcmWGtt=z83@P&bq@f!nEBf~ESCZPr%1_7pqNh|?JUr9cc{<}V&aS8WL21foT42&EA
+DU1<)g
+
+literal 0
+HcmV?d00001
+

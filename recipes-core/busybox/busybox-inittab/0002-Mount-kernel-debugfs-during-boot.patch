@@ -1,0 +1,23 @@
+From d52a143c3222f7e527da5aff48a836fbd6940de0 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Wed, 9 Sep 2026 10:37:26 +0800
+Subject: [PATCH] Mount kernel debugfs during boot
+
+Mount kernel debugfs to /sys/kernel/debug at boot time, so it can be
+used by other debug modules.
+---
+ inittab | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/inittab b/inittab
+index 357bce0..3acfa9c 100644
+--- a/inittab
++++ b/inittab
+@@ -7,6 +7,7 @@
+ ::sysinit:/bin/mount -o remount,rw /
+ ::sysinit:/bin/mkdir -p /dev/pts
+ ::sysinit:/bin/mount -t devpts devpts /dev/pts
++::sysinit:/bin/mount -t debugfs debugfs /sys/kernel/debug
+ ::sysinit:/bin/mount -a
+ null::sysinit:/bin/ln -sf /proc/self/fd /dev/fd
+ null::sysinit:/bin/ln -sf /proc/self/fd/0 /dev/stdin

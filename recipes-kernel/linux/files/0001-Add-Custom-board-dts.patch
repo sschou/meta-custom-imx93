@@ -1,0 +1,27 @@
+From 880333d3b65350c94f7b5184a1c81358ed0747c1 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 2 Jul 2026 11:06:16 +0800
+Subject: [PATCH] Add Custom board dts
+
+Upstream-Status: Pending
+---
+ arch/arm64/boot/dts/freescale/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
+index 542a4f9b959f..91cde3177424 100644
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -490,7 +490,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx93-11x11-evk.dtb \
+ 			  imx93-11x11-evk-ld.dtb \
+ 			  imx93-11x11-evk-iw612-otbr.dtb \
+ 			  imx93-11x11-evk-rpmsg.dtb \
+-			  imx93-11x11-evk-8mic-reve.dtb
++			  imx93-11x11-evk-8mic-reve.dtb \
++			  imx93-custom-1g.dtb
+ 
+ dtb-$(CONFIG_ARCH_MXC) += imx93-11x11-frdm.dtb imx93-11x11-frdm-8mic-reve.dtb \
+ 			  imx93-11x11-frdm-aud-hat.dtb imx93-11x11-frdm-ld.dtb \
+-- 
+2.43.0
+

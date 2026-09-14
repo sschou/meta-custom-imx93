@@ -1,0 +1,22 @@
+From 9e2c681b7dca09071d7a18b0d2a4f65a70558eae Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Fri, 24 Jul 2026 09:57:23 +0800
+Subject: [PATCH] Enable meminfo command
+
+---
+ configs/imx93_11x11_evk_defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index 8dddd1793ef..09651218007 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -58,6 +58,8 @@ CONFIG_CMD_CPU=y
+ CONFIG_CMD_ERASEENV=y
+ CONFIG_CMD_NVEDIT_EFI=y
+ CONFIG_CRC32_VERIFY=y
++CONFIG_CMD_MEMINFO=y
++CONFIG_CMD_MEMINFO_MAP=y
+ CONFIG_CMD_MEMTEST=y
+ CONFIG_CMD_CLK=y
+ CONFIG_CMD_DFU=y

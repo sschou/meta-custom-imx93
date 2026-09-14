@@ -1,0 +1,37 @@
+From ae2b8223dc62ed3d78f27a67b207401d68aa0ddb Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Mon, 14 Sep 2026 11:24:22 +0800
+Subject: [PATCH] Add on-board microphone to device tree
+
+Add on-board microphone that is connected to 2nd input to the device
+tree.
+---
+ arch/arm64/boot/dts/freescale/imx93-custom-1g.dts | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts b/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
+index aa66d6393581..8ef337db010a 100644
+--- a/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
++++ b/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
+@@ -483,7 +483,8 @@ sound-es8388 {
+         simple-audio-card,widgets =
+             "Headphone", "Headphones",
+             "Speaker", "External Speaker",
+-            "Microphone", "Mic Jack";
++            "Microphone", "Mic Jack",
++            "Microphone", "Onboard Mic";
+ 
+         /* defined routing from Audio DAC to output */
+ 		simple-audio-card,routing =
+@@ -495,7 +496,10 @@ sound-es8388 {
+ 		    "External Speaker", "OUTR",
+ 		    "Mic Jack", "Mic Bias",
+ 		    "LINPUT1", "Mic Jack",
+-		    "RINPUT1", "Mic Jack";
++		    "RINPUT1", "Mic Jack",
++		    "Onboard Mic", "Mic Bias",
++		    "LINPUT2", "Onboard Mic",
++		    "RINPUT2", "Onboard Mic";
+ 
+         /* define cpu side of audio source */
+         sound_cpu: simple-audio-card,cpu {

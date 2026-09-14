@@ -1,0 +1,26 @@
+From 0d71592c0a6f7ff91e9e57b8c8c2610b6cf15549 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 16 Jul 2026 14:22:43 +0800
+Subject: [PATCH] Update memory size to 1GB instead of 2GB
+
+---
+ arch/arm/dts/imx93-custom-1gb.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm/dts/imx93-custom-1gb.dts b/arch/arm/dts/imx93-custom-1gb.dts
+index cad0a7e36c9..441a0086cc4 100644
+--- a/arch/arm/dts/imx93-custom-1gb.dts
++++ b/arch/arm/dts/imx93-custom-1gb.dts
+@@ -16,6 +16,12 @@
+ 		stdout-path = &lpuart1;
+ 	};
+ 
++	/* ATK: only has 1GB RAM */
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x00000000 0x80000000 0x00000000 0x40000000>;
++	};
++	
+ 	reserved-memory {
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;

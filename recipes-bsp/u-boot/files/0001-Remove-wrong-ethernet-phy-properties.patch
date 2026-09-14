@@ -1,0 +1,36 @@
+From 3628644fd4e7761da792086c9b7102db71d26b4e Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Mon, 3 Aug 2026 14:15:23 +0800
+Subject: [PATCH] Remove wrong ethernet phy properties
+
+The ethernet phy is YT8531 not Realtek.  It should not use Realtek
+driver properties.
+---
+ arch/arm/dts/imx93-custom-1gb.dts | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/arch/arm/dts/imx93-custom-1gb.dts b/arch/arm/dts/imx93-custom-1gb.dts
+index 020164f7c4f..cce3c2864c8 100644
+--- a/arch/arm/dts/imx93-custom-1gb.dts
++++ b/arch/arm/dts/imx93-custom-1gb.dts
+@@ -122,10 +122,9 @@
+ 		clock-frequency = <5000000>;
+ 
+ 		ethphy1: ethernet-phy@1 {
++			compatible = "ethernet-phy-ieee802.3-c22";
+ 			reg = <1>;
+ 			eee-broken-1000t;
+-			rtl821x,aldps-disable;
+-			rtl821x,clkout-disable;
+ 		};
+ 	};
+ };
+@@ -147,8 +146,6 @@
+ 			compatible = "ethernet-phy-ieee802.3-c22";
+ 			reg = <2>;
+ 			eee-broken-1000t;
+-			rtl821x,aldps-disable;
+-			rtl821x,clkout-disable;
+ 		};
+ 	};
+ };
