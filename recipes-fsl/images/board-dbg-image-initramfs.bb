@@ -45,6 +45,7 @@ IMAGE_INSTALL += " \
     alsa-utils \
     tree \
     bluez5 \
+    devmem2 \
 "
 
 IMAGE_INSTALL:remove = " packagegroup-fsl-optee-imx"
