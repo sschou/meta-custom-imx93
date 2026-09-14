@@ -5,7 +5,9 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 # for custom 1GB DTS
 SRC_URI += "file://0001-Add-Custom-board-dts.patch \
             file://0002-Add-custom-device-tree-for-ATK-board.patch \
-            file://0003-Fix-audio-related-device-tree.patch  \
+            file://0003-Fix-audio-related-device-tree.patch \
+            file://0001-Add-on-board-microphone-to-device-tree.patch \
+            file://0002-Add-ES8388-specific-register-configuration.patch \
             "
 
 # Apply config fragment on top of defconfig
