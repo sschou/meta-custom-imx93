@@ -1,3 +1,8 @@
+
+IMAGE_FEATURES:remove = " \
+    tools-sdk \
+"
+
 # For out of tree rtl8323 wifi + bluetooth
 IMAGE_INSTALL:append = " kernel-module-rtl8723ds linux-firmware-rtl8723 wireless-regdb-static "
 
