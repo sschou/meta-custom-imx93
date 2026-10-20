@@ -18,3 +18,7 @@ IMAGE_INSTALL:append = " \
     alsa-utils \
     tree \
 "
+# for RPMSG
+IMAGE_INSTALL:append = " \
+    rpmsgexport \
+"
