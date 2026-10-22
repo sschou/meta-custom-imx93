@@ -1,0 +1,133 @@
+From da4f2e00290f5d3d74d0fdb7cded65868f813628 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 22 Oct 2026 10:35:48 +0800
+Subject: [PATCH] remoteproc: imx_rproc: Allow disabling lifecycle control from
+ Linux
+
+Add a lifecycle_disabled flag to struct rproc. When it is set, the
+sysfs (state, recovery), debugfs (recovery) and cdev interfaces reject
+start, stop, detach and recovery requests with -EOPNOTSUPP. imx_rproc
+sets the flag from the "fsl,lifecycle-disabled" devicetree property and
+also sets recovery_disabled, so crash recovery cannot stop the core.
+
+The flag defaults to false, so other remoteproc users are unchanged.
+
+Motivation: the M33 is started by U-Boot, Linux only attaches to it
+through remoteproc, and the M33 supervises the A55. It must keep
+running until the board reboots, because stopping it from Linux ends
+the supervision. On a custom board, stopping an attached M33 also hung the
+secure enclave interface and the kernel.
+
+Driver unbind via sysfs and the debugfs crash trigger are deliberately
+left unchanged.
+---
+ drivers/remoteproc/imx_rproc.c          |  5 +++++
+ drivers/remoteproc/remoteproc_cdev.c    | 10 ++++++++++
+ drivers/remoteproc/remoteproc_debugfs.c |  5 +++++
+ drivers/remoteproc/remoteproc_sysfs.c   |  5 +++++
+ include/linux/remoteproc.h              |  2 ++
+ 5 files changed, 27 insertions(+)
+
+diff --git a/drivers/remoteproc/imx_rproc.c b/drivers/remoteproc/imx_rproc.c
+index 134d134c97a2..569f3fcd21f6 100644
+--- a/drivers/remoteproc/imx_rproc.c
++++ b/drivers/remoteproc/imx_rproc.c
+@@ -1177,6 +1177,9 @@ static int imx_rproc_detect_mode(struct imx_rproc *priv)
+ 				      priv->core_index, 0, 0, 0, 0, &res);
+ 		if (res.a0)
+ 			priv->rproc->state = RPROC_DETACHED;
++
++		if (priv->rproc->lifecycle_disabled)
++			priv->rproc->recovery_disabled = true;
+ 		return 0;
+ 	case IMX_RPROC_SCU_API:
+ 		ret = imx_scu_get_handle(&priv->ipc_handle);
+@@ -1373,6 +1376,8 @@ static int imx_rproc_probe(struct platform_device *pdev)
+ 		goto err_put_mbox;
+ 	}
+ 
++	rproc->lifecycle_disabled = of_property_read_bool(np, "fsl,lifecycle-disabled");
++
+ 	ret = imx_rproc_detect_mode(priv);
+ 	if (ret)
+ 		goto err_put_mbox;
+diff --git a/drivers/remoteproc/remoteproc_cdev.c b/drivers/remoteproc/remoteproc_cdev.c
+index 687f205fd70a..8274b690bb4a 100644
+--- a/drivers/remoteproc/remoteproc_cdev.c
++++ b/drivers/remoteproc/remoteproc_cdev.c
+@@ -24,6 +24,11 @@ static ssize_t rproc_cdev_write(struct file *filp, const char __user *buf, size_
+ 	int ret = 0;
+ 	char cmd[10];
+ 
++	if (rproc->lifecycle_disabled) {
++		dev_warn(&rproc->dev, "Life cycle via remoteproc is not supported\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	if (!len || len > sizeof(cmd))
+ 		return -EINVAL;
+ 
+@@ -56,6 +61,11 @@ static long rproc_device_ioctl(struct file *filp, unsigned int ioctl, unsigned l
+ 		if (copy_from_user(&param, argp, sizeof(s32)))
+ 			return -EFAULT;
+ 
++		if (rproc->lifecycle_disabled) {
++			dev_warn(&rproc->dev, "Life cycle via remoteproc is not supported\n");
++			return -EOPNOTSUPP;
++		}
++
+ 		rproc->cdev_put_on_release = !!param;
+ 		break;
+ 	case RPROC_GET_SHUTDOWN_ON_RELEASE:
+diff --git a/drivers/remoteproc/remoteproc_debugfs.c b/drivers/remoteproc/remoteproc_debugfs.c
+index b86c1d09c70c..37164fdaa860 100644
+--- a/drivers/remoteproc/remoteproc_debugfs.c
++++ b/drivers/remoteproc/remoteproc_debugfs.c
+@@ -213,6 +213,11 @@ rproc_recovery_write(struct file *filp, const char __user *user_buf,
+ 	char buf[10];
+ 	int ret;
+ 
++	if (rproc->lifecycle_disabled) {
++		dev_warn(&rproc->dev, "Life cycle via remoteproc is not supported\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	if (count < 1 || count > sizeof(buf))
+ 		return -EINVAL;
+ 
+diff --git a/drivers/remoteproc/remoteproc_sysfs.c b/drivers/remoteproc/remoteproc_sysfs.c
+index 138e752c5e4e..997396e5e708 100644
+--- a/drivers/remoteproc/remoteproc_sysfs.c
++++ b/drivers/remoteproc/remoteproc_sysfs.c
+@@ -193,6 +193,11 @@ static ssize_t state_store(struct device *dev,
+ 	struct rproc *rproc = to_rproc(dev);
+ 	int ret = 0;
+ 
++	if (rproc->lifecycle_disabled) {
++		dev_warn(&rproc->dev, "Life cycle via remoteproc is not supported\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	if (sysfs_streq(buf, "start")) {
+ 		ret = rproc_boot(rproc);
+ 		if (ret)
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index b4795698d8c2..8e33280c0ed9 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -544,6 +544,7 @@ enum rproc_features {
+  * @elf_machine: firmware ELF machine
+  * @cdev: character device of the rproc
+  * @cdev_put_on_release: flag to indicate if remoteproc should be shutdown on @char_dev release
++ * @lifecycle_disabled: flag to indicate if remote core can be start/stop by using remoteproc
+  * @features: indicate remoteproc features
+  */
+ struct rproc {
+@@ -585,6 +586,7 @@ struct rproc {
+ 	u16 elf_machine;
+ 	struct cdev cdev;
+ 	bool cdev_put_on_release;
++	bool lifecycle_disabled;
+ 	DECLARE_BITMAP(features, RPROC_MAX_FEATURES);
+ };
+ 

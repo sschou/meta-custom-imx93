@@ -8,6 +8,7 @@ SRC_URI += "file://0001-Add-Custom-board-dts.patch \
             file://0003-Fix-audio-related-device-tree.patch \
             file://0001-Add-on-board-microphone-to-device-tree.patch \
             file://0002-Add-ES8388-specific-register-configuration.patch \
+            file://0004-remoteproc-imx_rproc-Allow-disabling-lifecycle-contr.patch \
             "
 
 # Apply config fragment on top of defconfig
