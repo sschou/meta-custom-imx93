@@ -18,6 +18,9 @@ SRC_URI += "file://cma-usb-fragment.cfg"
 SRC_URI += "file://audio-fragment.cfg"
 SRC_URI += "file://reenable-regulators.cfg"
 
+# Distro specific
+SRC_URI:append:fsl-imx-headless = " file://0001-DT-Disable-lpspi3-and-spi-flash-from-Linux.patch "
+
 
 # Reference meta-imx/meta-imx-bsp/recipes-kernel/linux/linux-imx_6.12.bb
 # do_merge_delta_config()

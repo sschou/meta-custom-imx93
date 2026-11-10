@@ -1,0 +1,24 @@
+From ccc85649994abf2959c41364fa464cc752ca4043 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Tue, 10 Nov 2026 11:43:37 +0800
+Subject: [PATCH] DT: Disable lpspi3 and spi flash from Linux
+
+Disable lpspi3 from Linux device tree in order to allow zephyr running
+on M33 to use it without conflict.
+---
+ arch/arm64/boot/dts/freescale/imx93-custom-1g.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts b/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
+index 48e3fa855ae5..98a955164a69 100644
+--- a/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
++++ b/arch/arm64/boot/dts/freescale/imx93-custom-1g.dts
+@@ -1040,7 +1040,7 @@ &lpspi3 {
+ 	pinctrl-0 = <&pinctrl_lpspi3>;
+ 	pinctrl-1 = <&pinctrl_lpspi3>;
+ 	cs-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
+-	status = "okay";
++	status = "disabled";
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
+ 	
