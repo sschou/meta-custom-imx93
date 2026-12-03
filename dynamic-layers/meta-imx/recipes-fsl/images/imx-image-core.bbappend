@@ -18,13 +18,16 @@ IMAGE_INSTALL:append = " \
     xcore-dashboard \
 "
 
+# for M33 firmware
+IMAGE_BOOT_FILES:append = " zephyr-m33.bin"
+do_image_wic[depends] += "m33-firmware:do_deploy"
+
 # for device tree debug
 # IMAGE_INSTALL:append = " \
 #     dtc \
 #     dtc-misc \
 #     devmem2 \
 # "
-
 
 # for RPMSG debug
 # IMAGE_INSTALL:append = " \
