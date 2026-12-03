@@ -3,9 +3,8 @@ DESCRIPTION = "Flask and htmx page that reads the SQLite database written \
 by xcore_service and shows live values, charts and recent samples. \
 Read-only, no authentication (LAN use)."
 SECTION = "base"
-
-# Replace with the real license and add LIC_FILES_CHKSUM when you have one.
-LICENSE = "CLOSED"
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=8ba0537a947d093f0c564a7c93cb7bda"
 
 # Same repository as xcore_git.bb. The dashboard lives in dashboard/.
 SRC_URI = "git://github.com/sschou/xcore-dashboard;protocol=https;branch=main"

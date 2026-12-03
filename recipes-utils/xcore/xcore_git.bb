@@ -3,8 +3,8 @@ DESCRIPTION = "Linux side of the M33 supervisor link: sends heartbeats to \
 the Zephyr M33 core and receives telemetry over an RPMsg endpoint."
 SECTION = "base"
 
-# Replace with the real license and add LIC_FILES_CHKSUM when you have one.
-LICENSE = "CLOSED"
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=d5300621f53c150e1e8f354f5ce480ed"
 
 # Local git repository. Three slashes after "git:" for an absolute path.
 # Change PATH/TO to your repository. Use "branch=" with your branch name.
