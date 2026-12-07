@@ -12,4 +12,5 @@ SRC_URI += "file://0001-Copy-upstream-dts-as-base-for-further-modification.patch
             file://0001-Remove-wrong-ethernet-phy-properties.patch \
             file://0001-Fix-ethernet-does-not-work-in-u-boot.patch \
             file://0001-Increase-bootm-memory-limit.patch \
+            file://0001-Change-boot-device-order-and-auto-load-M33-firmware.patch \
             "

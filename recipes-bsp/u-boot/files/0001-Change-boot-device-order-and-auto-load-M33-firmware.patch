@@ -1,0 +1,52 @@
+From 72201f848f64f80bc23afccf4e8944b06a7d80c2 Mon Sep 17 00:00:00 2001
+From: Steve Chou <8830908+sschou@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 20:16:01 +0800
+Subject: [PATCH] Change boot device order and auto load M33 firmware
+
+Change boot device order from on-board emmc to external sd-card for
+easier update iteration.
+
+Auto load M33 Zephyr firmware during boot. A missing zephyr-m33.bin
+is skipped and the boot continues.
+---
+ board/freescale/imx93_evk/imx93_evk.env | 7 ++++++-
+ configs/imx93_11x11_evk_defconfig       | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/board/freescale/imx93_evk/imx93_evk.env b/board/freescale/imx93_evk/imx93_evk.env
+index 84026ababaa..fb5e917e084 100644
+--- a/board/freescale/imx93_evk/imx93_evk.env
++++ b/board/freescale/imx93_evk/imx93_evk.env
+@@ -41,7 +41,7 @@ jh_mmcboot=setenv fdtfile ${jh_root_dtb};
+ jh_netboot=setenv fdtfile ${jh_root_dtb};
+ 	setenv jh_clk kvm.enable_virt_at_load=false clk_ignore_unused mem=1248MB kvm-arm.mode=nvhe; run netboot;
+ 
+-boot_targets=usb0 mmc0 mmc1 dhcp
++boot_targets=mmc1 usb0 mmc0 dhcp
+ boot_fit=no
+ bootm_size=0x10000000
+ splashimage=0x90000000
+@@ -123,5 +123,10 @@ bsp_bootcmd=
+ 		fi;
+ 	fi;
+ scriptaddr=0x83500000
++m33_boot=
++	if load mmc 1:1 0x80000000 /zephyr-m33.bin; then
++		cp.b 0x80000000 0x201e0000 0x20000;
++		bootaux 0x0ffe0000 0;
++	fi;
+ 
+ #endif
+diff --git a/configs/imx93_11x11_evk_defconfig b/configs/imx93_11x11_evk_defconfig
+index 15e316812ee..d4eefa8ecd3 100644
+--- a/configs/imx93_11x11_evk_defconfig
++++ b/configs/imx93_11x11_evk_defconfig
+@@ -32,7 +32,7 @@ CONFIG_REMAKE_ELF=y
+ CONFIG_FIT=y
+ CONFIG_FIT_SIGNATURE=y
+ CONFIG_OF_SYSTEM_SETUP=y
+-CONFIG_BOOTCOMMAND="run sr_ir_v2_cmd;bootflow scan -lb; run bsp_bootcmd"
++CONFIG_BOOTCOMMAND="run m33_boot; run sr_ir_v2_cmd;bootflow scan -lb; run bsp_bootcmd"
+ CONFIG_DEFAULT_FDT_FILE="imx93-11x11-evk.dtb"
+ CONFIG_SYS_CBSIZE=2048
+ CONFIG_SYS_PBSIZE=2074
