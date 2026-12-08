@@ -70,7 +70,7 @@ This layer is fetched through a fork of the NXP `imx-manifest` that adds `meta-c
 
    ```sh
    mkdir imx-yocto && cd imx-yocto
-   repo init -u https://github.com/sschou/imx-manifest.git -b imx-linux-walnascar -m imx-6.12.34-2.1.0_custom-imx93.xml
+   repo init -u https://github.com/sschou/imx-manifest.git -b imx-linux-walnascar -m imx-6.12.34-2.1.0_custom_imx93.xml
    repo sync
    ```
 
