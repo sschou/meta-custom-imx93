@@ -6,6 +6,8 @@ Subject: [PATCH] Add custom device tree for ATK board
 Port device tree from 6.1.55 released by ATK to current (6.12.34)
 kernel.  So of the devices are comment out due to not used or will be
 used with replacement part.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  .../boot/dts/freescale/imx93-custom-1g.dts    | 1713 +++++++++++++++++
  1 file changed, 1713 insertions(+)

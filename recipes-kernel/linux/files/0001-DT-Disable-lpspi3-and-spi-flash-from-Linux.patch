@@ -5,6 +5,8 @@ Subject: [PATCH] DT: Disable lpspi3 and spi flash from Linux
 
 Disable lpspi3 from Linux device tree in order to allow zephyr running
 on M33 to use it without conflict.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm64/boot/dts/freescale/imx93-custom-1g.dts | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

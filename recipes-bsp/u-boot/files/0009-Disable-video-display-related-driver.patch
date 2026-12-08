@@ -5,6 +5,8 @@ Subject: [PATCH] Disable video/display related driver
 
 At current stage, the main focus is to get the board running and boot
 into linux.  video display at bootloader stage is not needed.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  configs/imx93_11x11_evk_defconfig | 12 ------------
  1 file changed, 12 deletions(-)

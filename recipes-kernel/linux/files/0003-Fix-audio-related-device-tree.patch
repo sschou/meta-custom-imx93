@@ -19,6 +19,8 @@ It is a hardware limit as previous i.mx family has 2 audio pll, so they
 can generate different clock and switch between them.  But i.mx93 has
 only one, so software conversion or external hardware to re-sample is
 needed.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  .../boot/dts/freescale/imx93-custom-1g.dts    | 96 ++++++++++++++-----
  1 file changed, 74 insertions(+), 22 deletions(-)

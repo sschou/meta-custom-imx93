@@ -3,6 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Thu, 16 Jul 2026 14:21:58 +0800
 Subject: [PATCH] Change model name in dts
 
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm/dts/imx93-custom-1gb.dts | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)

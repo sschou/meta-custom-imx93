@@ -6,6 +6,8 @@ Subject: [PATCH] Update default config to use custom dts
 Disable u-boot from using upstream linux device tree and use custom
 local dts and dtsi instead as the ATK board has some different parts
 than evk.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  configs/imx93_11x11_evk_defconfig | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)

@@ -10,6 +10,8 @@ imx93-custom-1gb-u-boot.dtsi is from u-boot-imx/arch/arm/dts/imx93-11x11-evk-u-b
 
 NOTE:
 the dts/upstream folder is pull from linux kernel not part of u-boot
+
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm/dts/imx93-custom-1gb-u-boot.dtsi | 428 ++++++++++
  arch/arm/dts/imx93-custom-1gb.dts         | 935 ++++++++++++++++++++++

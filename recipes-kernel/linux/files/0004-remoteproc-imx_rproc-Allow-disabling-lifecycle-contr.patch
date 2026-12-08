@@ -20,6 +20,8 @@ secure enclave interface and the kernel.
 
 Driver unbind via sysfs and the debugfs crash trigger are deliberately
 left unchanged.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  drivers/remoteproc/imx_rproc.c          |  5 +++++
  drivers/remoteproc/remoteproc_cdev.c    | 10 ++++++++++

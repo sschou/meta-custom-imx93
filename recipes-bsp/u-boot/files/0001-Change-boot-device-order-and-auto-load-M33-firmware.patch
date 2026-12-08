@@ -8,6 +8,8 @@ easier update iteration.
 
 Auto load M33 Zephyr firmware during boot. A missing zephyr-m33.bin
 is skipped and the boot continues.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  board/freescale/imx93_evk/imx93_evk.env | 7 ++++++-
  configs/imx93_11x11_evk_defconfig       | 2 +-

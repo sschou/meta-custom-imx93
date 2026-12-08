@@ -5,6 +5,8 @@ Subject: [PATCH] Remove wrong ethernet phy properties
 
 The ethernet phy is YT8531 not Realtek.  It should not use Realtek
 driver properties.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm/dts/imx93-custom-1gb.dts | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)

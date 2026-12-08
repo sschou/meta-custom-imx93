@@ -3,6 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Fri, 24 Jul 2026 09:57:48 +0800
 Subject: [PATCH] Enable LPSPI for accessing SPI flash
 
+Upstream-Status: Inappropriate [board specific]
 ---
  configs/imx93_11x11_evk_defconfig | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)

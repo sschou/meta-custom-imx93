@@ -3,6 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Thu, 16 Jul 2026 14:22:43 +0800
 Subject: [PATCH] Update memory size to 1GB instead of 2GB
 
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm/dts/imx93-custom-1gb.dts | 6 ++++++
  1 file changed, 6 insertions(+)

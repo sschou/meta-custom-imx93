@@ -3,6 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Fri, 24 Jul 2026 09:57:23 +0800
 Subject: [PATCH] Enable meminfo command
 
+Upstream-Status: Inappropriate [board specific]
 ---
  configs/imx93_11x11_evk_defconfig | 2 ++
  1 file changed, 2 insertions(+)

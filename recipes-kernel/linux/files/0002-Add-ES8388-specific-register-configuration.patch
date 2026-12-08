@@ -13,6 +13,8 @@ which ties the single physical LRCK pin to a shared ADC/DAC clock domain.
 
 ES8328 has no equivalent requirement as it has dedicate pins for DACLRC
 and ADCLRC.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  sound/soc/codecs/es8328-i2c.c |  4 ++--
  sound/soc/codecs/es8328.c     | 10 ++++++++++

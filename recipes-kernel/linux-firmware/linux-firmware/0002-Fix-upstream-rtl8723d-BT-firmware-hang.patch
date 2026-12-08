@@ -23,6 +23,8 @@ Patch pkt trans timeout, re-trans
 In previous commit, the rtl8723d_config.bin is also lack of uart related
 parameters.  Replace both with known-working files (SVN 20130) sourced from
 board vendor BSP.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  rtl_bt/rtl8723d_fw.bin | Bin 52080 -> 51980 bytes
  1 file changed, 0 insertions(+), 0 deletions(-)

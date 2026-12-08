@@ -3,6 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Fri, 24 Jul 2026 09:47:11 +0800
 Subject: [PATCH] Port ATK device tree from 6.1.55 to current ver
 
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm/dts/imx93-custom-1gb-u-boot.dtsi | 197 +------
  arch/arm/dts/imx93-custom-1gb.dts         | 620 ++++------------------

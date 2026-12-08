@@ -7,6 +7,8 @@ Turn on YT8531C driver (motorcomm) as ethernet phy and set ethernet as a boot de
 
 Both ethernet port has been tested with dhcp command in u-boot to obtain
 dynamic address from dhcp server.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  configs/imx93_11x11_evk_defconfig | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)

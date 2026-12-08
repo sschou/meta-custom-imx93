@@ -3,7 +3,7 @@ From: Steve Chou <8830908+sschou@users.noreply.github.com>
 Date: Thu, 2 Jul 2026 11:06:16 +0800
 Subject: [PATCH] Add Custom board dts
 
-Upstream-Status: Pending
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm64/boot/dts/freescale/Makefile | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)

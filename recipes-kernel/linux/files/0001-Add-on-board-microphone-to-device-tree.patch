@@ -5,6 +5,8 @@ Subject: [PATCH] Add on-board microphone to device tree
 
 Add on-board microphone that is connected to 2nd input to the device
 tree.
+
+Upstream-Status: Inappropriate [board specific]
 ---
  arch/arm64/boot/dts/freescale/imx93-custom-1g.dts | 8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
